@@ -83,12 +83,101 @@
 #view-extended .main-grid > div{min-width:0} #view-extended .panel{min-width:0} @media(max-width:760px){#view-extended .main-grid{grid-template-columns:minmax(0,1fr)}#view-extended .two,#view-extended .split{grid-template-columns:minmax(0,1fr)}#view-extended .data-scroll{min-width:0;width:100%}}
 
 #view-extended .plotrow{grid-template-columns:48px minmax(0,1fr) 76px} #view-extended .axis{margin-right:84px} #view-extended .subbox h3{margin:0 0 7px} #view-extended .metric strong{font-size:clamp(20px,2.5vw,27px)}
+
+/* 재진열 감가 산출 근거: 확장 분석 내에서만 적용 */
+#view-extended .value-method-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 12px}
+#view-extended .value-method-head h3{font-size:17px;margin:0;color:var(--navy)}
+#view-extended .value-method-head .tag{white-space:nowrap}
+#view-extended .value-method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px}
+#view-extended .value-method-card{min-width:0;background:#f9fbff;border:1px solid var(--border);border-radius:13px;padding:17px 18px}
+#view-extended .value-method-card .value-kicker{font-size:11px;font-weight:900;letter-spacing:.7px;color:#2b5bd2}
+#view-extended .value-method-card h4{font-size:14px;margin:5px 0 9px;color:var(--navy)}
+#view-extended .value-method-card p{font-size:12px;color:#53667f;margin:7px 0;line-height:1.68}
+#view-extended .value-method-card ul{padding-left:17px;margin:7px 0 0;font-size:12px;color:#53667f;line-height:1.75}
+#view-extended .value-equation{font-size:12px;font-weight:800;line-height:1.85;color:#294d86;background:white;border:1px solid #d7e3f8;border-radius:8px;padding:10px 12px;overflow-wrap:anywhere}
+#view-extended .value-example{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0 7px;padding:15px 18px;background:#edf5ff;border:1px solid #cdddf7;border-radius:12px}
+#view-extended .value-example .example-copy{flex:1 1 250px;min-width:0;font-size:12px;line-height:1.75;color:#46617e}
+#view-extended .value-example strong{color:#163f85}
+#view-extended .value-example .example-number{min-width:132px;text-align:center;background:white;border-radius:9px;border:1px solid #d7e3f6;padding:10px 13px;color:#1f4caa;font-size:21px;font-weight:900;font-variant-numeric:tabular-nums}
+#view-extended .value-example .example-number small{display:block;font-size:10px;color:#677c98;font-weight:600;margin-top:3px}
+#view-extended .value-assumptions{margin:12px 0 21px}
+#view-extended .value-assumptions p{font-size:12px;margin:4px 0 10px}
+#view-extended .value-assumptions .data-scroll{margin:8px 0 9px}
+#view-extended .value-assumptions table{min-width:580px}
+#view-extended .value-assumptions table th:not(:first-child),#view-extended .value-assumptions table td:not(:first-child){text-align:right}
+#view-extended .value-annual-box{margin:18px 0;padding:18px;border:1px solid #d8e4f7;background:#f8fbff;border-radius:13px}
+#view-extended .value-annual-box h3{font-size:16px;color:var(--navy);margin:0 0 9px}
+#view-extended .value-annual-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:13px 0}
+#view-extended .value-annual-step{background:white;border:1px solid #e1e8f1;border-radius:10px;padding:12px 13px;font-size:12px;line-height:1.7;color:#556a80}
+#view-extended .value-annual-step b{display:block;font-size:12px;color:#2452a6;margin-bottom:5px}
+#view-extended .value-annual-note{font-size:12px;line-height:1.75;color:#53677d}
+#view-extended .value-compare{margin:12px 0 4px;background:#eef4ff;border-radius:10px;padding:12px 16px;font-size:12px;line-height:1.85;color:#35567b}
+#view-extended .value-compare b{font-size:13px;color:#1d4b9d}
+#view-extended table th:not(:first-child){text-align:right}
+#view-extended table:has(th:nth-child(4):last-child){table-layout:fixed}
+#view-extended table:has(th:nth-child(4):last-child) th{width:25%}
+@media(max-width:760px){#view-extended .value-method-grid{grid-template-columns:1fr}#view-extended .value-annual-steps{grid-template-columns:1fr}#view-extended .value-method-head{align-items:flex-start;flex-direction:column;gap:7px}#view-extended .value-example .example-number{width:100%}}
+
+/* v15 상품군별 회수 비중 및 감가 기여도: 확장 경제효과 전용 */
+#view-extended .value-category-section{margin:20px 0 16px;padding:18px 17px;border:1px solid #dce7f4;background:#fbfdff;border-radius:13px}
+#view-extended .value-category-section .value-method-head{margin:0 0 10px}
+#view-extended .value-category-desc{font-size:12px;line-height:1.75;margin:0 0 14px;color:#526782}
+#view-extended .value-category-visuals{display:grid;grid-template-columns:1fr 1.12fr;gap:11px;margin-bottom:14px}
+#view-extended .value-category-card{min-width:0;border:1px solid #e1eaf4;background:white;border-radius:10px;padding:14px 13px}
+#view-extended .value-category-card>strong{display:block;color:#193e70;font-size:12px;line-height:1.55}
+#view-extended .value-category-card>p{font-size:11px;line-height:1.7;margin:5px 0 10px;color:#75869a}
+#view-extended .value-category-stack{display:flex;width:100%;height:24px;overflow:hidden;border-radius:6px;background:#e7edf6}
+#view-extended .value-category-segment{height:100%;min-width:0}
+#view-extended .value-category-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;margin-top:14px}
+#view-extended .value-category-legend span{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:11px;color:#556982}
+#view-extended .value-category-legend i{display:inline-block;flex:0 0 8px;height:8px;border-radius:2px}
+#view-extended .value-category-legend b{margin-left:auto;font-variant-numeric:tabular-nums;color:#244b8b}
+#view-extended .category-contrib-bars{display:grid;gap:7px}
+#view-extended .category-contrib-row{display:grid;grid-template-columns:44px minmax(0,1fr) 126px;gap:8px;align-items:center}
+#view-extended .category-contrib-row .category-label{font-size:11px;font-weight:700;color:#5c718b}
+#view-extended .category-contrib-track{height:9px;background:#edf2f9;border-radius:20px;overflow:hidden}
+#view-extended .category-contrib-fill{height:100%;background:linear-gradient(90deg,#5b8be0,#245bd6);border-radius:20px}
+#view-extended .category-contrib-amount{font-size:11px;text-align:right;font-weight:800;color:#2453a2;font-variant-numeric:tabular-nums;white-space:nowrap}
+#view-extended .category-contrib-amount small{font-size:10px;font-weight:500;color:#778ba1}
+#view-extended .value-category-scroll{margin:0 0 8px}
+#view-extended .value-category-table{min-width:760px;font-size:11px}
+#view-extended .value-category-table th,#view-extended .value-category-table td{padding:9px 9px;vertical-align:middle}
+#view-extended .value-category-table th:first-child,#view-extended .value-category-table td:first-child{text-align:left;white-space:nowrap}
+#view-extended .value-category-table thead th{text-align:right;white-space:nowrap}
+#view-extended .value-category-table .num{text-align:right;white-space:nowrap}
+#view-extended .value-category-table .category-cellpct{font-size:10px;font-weight:400;color:#8b9bb0;white-space:nowrap;margin-left:3px}
+#view-extended .value-category-table .category-headpct{font-size:10px;font-weight:400;color:#8595a8;white-space:nowrap}
+#view-extended .value-category-table .category-cellshare{font-size:10px;font-weight:400;color:#8394a7}
+#view-extended .value-category-table tr.total{background:#edf4ff}
+#view-extended .value-category-footnote{font-size:11px;line-height:1.75;color:#6b7f96;margin:7px 0 12px}
+#view-extended .value-category-section .insight{margin-top:10px}
+@media(max-width:850px){#view-extended .value-category-visuals{grid-template-columns:1fr}}
+@media(max-width:760px){#view-extended .value-category-section{padding:16px 13px}#view-extended .category-contrib-row{grid-template-columns:42px minmax(0,1fr) 112px;gap:5px}#view-extended .category-contrib-amount{font-size:10px}}
+
+
+/* Portfolio ↔ logistics project navigation, no effect on analytical components. */
+.topnav .portfolio-return{border:1px solid var(--border);background:#fff;color:var(--navy);margin-right:3px;white-space:nowrap}
+.topnav .portfolio-return:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:440px){.top{gap:7px}.brand{font-size:16px}.topnav{width:100%;justify-content:space-between}.topnav a{font-size:11px;padding:7px 6px}.topnav .portfolio-return{margin-right:0}}
+
+/* Project dropdown restored without reintroducing the redundant home page. */
+#analysis-nav{align-items:center;flex-wrap:wrap;row-gap:6px}
+#analysis-nav .project-switch{position:relative;min-width:0}
+#analysis-nav .project-trigger{max-width:235px;min-height:36px;padding:7px 11px}
+#analysis-nav .project-trigger:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#analysis-nav .project-menu{min-width:270px;max-width:min(310px,calc(100vw - 26px));z-index:50}
+#analysis-nav .project-menu a{display:flex;flex-direction:column;gap:2px;white-space:normal}
+#analysis-nav .project-menu a small{font-size:11px;color:#7f8ea3;font-weight:500}
+#analysis-nav .project-menu a.selected small{color:#5276ba}
+@media(max-width:760px){#analysis-nav .project-trigger{font-size:11px;max-width:205px;min-height:34px}#analysis-nav .project-menu{right:0;min-width:235px}#analysis-nav .portfolio-return{font-size:11px}}
+@media(max-width:390px){#analysis-nav{justify-content:flex-start;gap:5px 7px}#analysis-nav .project-trigger{max-width:185px}#analysis-nav .project-menu{right:auto;left:0;max-width:calc(100vw - 28px)}#analysis-nav a[data-nav]{margin-left:0}}
+
 </style></head>
-<body><header class="top"><a class="brand" href="#home">SHANE <b>/ DATA</b></a><nav class="topnav" hidden="" id="analysis-nav"><a data-page="home" href="#home">홈</a><div class="project-switch"><button aria-controls="project-menu" aria-expanded="false" aria-haspopup="true" class="project-trigger" id="project-trigger" type="button">물류 취소 상품 재사용 ▾</button><div class="project-menu" hidden="" id="project-menu"><a href="#project">물류 취소 상품 재사용</a><a href="#olist-main">Olist 배송 지연·리뷰 분석 (예시)</a></div></div><a data-nav="main" href="#project">메인 분석</a><a data-nav="extended" href="#extended">확장 분석</a></nav></header>
-<main class="container"><div class="notice">포트폴리오 1차 가안 · 물류 메인 및 확장 분석은 v14 가정형 시뮬레이션 결과를 반영했습니다. Olist 페이지는 구성 예시입니다.</div>
-<section class="view" id="view-home"><div class="hero hero-home"><div class="hero-copy"><div class="eyebrow">Data Analyst · Portfolio</div><h1>데이터로 문제를 정의하고<br/>개선 방향을 제안합니다.</h1><p>분석 결과를 나열하는 대신, 문제 정의부터 검증까지 하나의 이야기로 전달하는 프로젝트 포트폴리오.</p><div class="pills"><span class="pill">SQL</span><span class="pill">Python</span><span class="pill">Business Analytics</span><span class="pill">GitHub</span></div></div><aside aria-label="프로필 요약" class="profile-card"><div class="profile-kicker">PROFILE</div><h2>Data Analyst</h2><div class="profile-item"><span class="profile-label">EDUCATION</span><span class="profile-value">서울사이버대학교 · 인공지능학과 재학</span></div><div class="profile-item"><span class="profile-label">CERTIFICATIONS</span><span class="profile-value">SQLD · 컴퓨터활용능력 1급</span></div><div class="profile-item"><span class="profile-label">INTERESTS</span><span class="profile-value">이커머스 · 물류 · 핀테크</span></div><div class="profile-item profile-link"><span class="profile-label">LINK</span><span class="profile-value"><a href="https://github.com/shane-son" rel="noopener noreferrer" target="_blank">GitHub ↗</a></span></div></aside></div><div class="panel"><div class="label">Selected projects</div><h2>프로젝트 목록</h2><p>현장 문제를 데이터로 구조화하고 개선 가능성을 검토한 프로젝트를 소개합니다.</p><div class="homegrid"><div class="project-card"><div class="project-graphic">01. 운영 프로세스 개선</div><div class="project-info"><span class="tag">MAIN PROJECT</span><h3>물류 취소 상품 재사용 프로세스 개선</h3><p>회수 재고의 재사용과 토트 복구를 통해 운영취소를 줄이는 프로세스 개선 시뮬레이션. 재사용률 +6.26%p · 운영취소 15.46% 감소 (가정 기반).</p><a class="btn" href="#project">메인 분석 페이지 보기 →</a></div></div><div class="project-card"><div class="project-graphic" style="background:linear-gradient(125deg,#627b9a,#9ab2c9)">02. Olist 고객 경험 분석</div><div class="project-info"><span class="tag">SAMPLE PROJECT</span><h3>Olist 배송 지연과 리뷰 평점 분석</h3><p>배송 지연 정의 → 리뷰 평점 비교 → 추가 요인 분석 (구성 예시)</p><a class="btn" href="#olist-main">메인 분석 페이지 보기 →</a></div></div></div></div></section>
+<body><header class="top"><a class="brand" href="../index.html" title="전체 포트폴리오 홈으로 돌아가기">SHANE <b>/ DATA</b></a><nav aria-label="프로젝트 및 분석 페이지 이동" class="topnav" id="analysis-nav"><a class="portfolio-return" href="../index.html#projects">← 전체 포트폴리오</a><div class="project-switch"><button class="project-trigger" id="project-trigger" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="project-menu">물류 취소 상품 재사용 ▾</button><div class="project-menu" id="project-menu" hidden><a class="selected" aria-current="page" href="#project">물류 취소 상품 재사용 <small>현재 프로젝트</small></a><a href="../index.html#p2">ETF 선정 및 백테스트 <small>기획 단계 · 개요 보기</small></a><a href="../index.html#p3">데이터 분석 대회 <small>정리 중 · 개요 보기</small></a></div></div><a data-nav="main" href="#project">메인 분석</a><a data-nav="extended" href="#extended">확장 분석</a></nav></header>
+<main class="container"><div class="notice">물류 운영 개선 프로젝트 · v15 가정형 시뮬레이션 (메인 A/B는 v14 결과 유지, 확장 C 시나리오 추가). 실제 도입 성과가 아닌 분석용 추정입니다.</div>
+
 <section class="view" id="view-project">
-<div class="crumb"><a class="back" href="#home">홈</a>　/　메인 프로젝트</div>
+<div class="crumb"><a class="back" href="../index.html#projects">전체 포트폴리오</a>　/　메인 프로젝트</div>
 <div class="hero"><div class="eyebrow">Project 01 · Main Analysis</div><h1>물류 취소 상품 재사용<br/>프로세스 개선</h1><p>취소존에 존재하는 정상 재고를 제때 찾아 활용하면, 불필요한 내부 취소·재집을 얼마나 줄일 수 있을까? 현장 업무 흐름을 모형화하여 수동 처리와 전산 검색·자동화 시나리오를 비교했습니다.</p><div class="pills"><span class="pill">Logistics Operations</span><span class="pill">Python Simulation</span><span class="pill">KPI &amp; Sensitivity</span><span class="pill">v14 · 1차 가안</span></div><div class="btnrow"><a class="btn light" href="#main-results">핵심 결과 바로가기 ↓</a><a class="btn outline" href="#extended">확장 분석 페이지 →</a></div></div>
 <div class="main-grid"><aside class="sidebar"><h3>On this page</h3><a class="side-link" href="#main-overview">01 프로젝트 개요</a><a class="side-link" href="#main-process">02 분석 흐름</a><a class="side-link" href="#main-results">03 핵심 성과</a><a class="side-link" href="#main-conclusion">04 결론 및 한계</a><a class="side-link" href="#main-extra">05 확장 분석 안내</a></aside><div>
 <article class="panel" id="main-overview"><div class="label">01 / Overview</div><h2>프로젝트 개요</h2><p class="deck">물류센터에서 집품 오류나 토트분실이 발생하면 필요한 상품을 다시 집품해야 할 수 있습니다. 그러나 다른 오류나 집품 후 고객취소로 이미 회수된 정상 재고가 존재한다면, 같은 상품을 활용해 공정을 이어갈 수 있습니다.</p>
@@ -119,52 +208,120 @@
 <div class="insight"><b>운영 제안</b><br/>기존 경로조회 시스템을 유지하면서 취소존의 상품·SKU·위치 정보를 전산화하고, 실제 운영 로그를 수집해 재고 등록 누락, 탐색 지연 및 대체 성공률을 파일럿에서 비교합니다.</div>
 <h3>현재 모델에서 남은 한계</h3><ul class="limit-list"><li>실측 데이터 없이 가정한 처리능력·검색 활용률·검수 및 등록 조건을 사용하므로 실제 도입 효과를 입증하지 않습니다.</li><li>취소존 실물 처리량은 기준일 2,104개로 현장 경험상의 평균 약 2,500개에 못 미칩니다.</li><li>단일 SKU 유닛 기반이며 전체 토트 동시 분실, 다품목 주문 전체 재집, 리빈파손 해피콜은 구현하지 않았습니다.</li><li>무실물 검색·행정 요청 자체의 추가 처리 부하, 각 개선 요인의 독립적 기여도는 반영 또는 분리 검증하지 않았습니다.</li></ul>
 <h3>검증 근거</h3><p class="subtle">v14 기록상 전체 코드 셀 계산 실행과 동일 사건 비교, FIFO 시간 순서, 실물 중복 소비 방지, 고객취소 처리 완료 이후 공급 조건 검증을 수행했습니다.</p><div class="sources">자료 기준: 물류_시뮬레이션_고객취소_FIFO_v14.ipynb (STEP 4·5·11·11-D/E), README_물류운영취소_고객취소_FIFO_v14.md, 물류_시뮬레이션_v14_수정검증_리뷰.md</div></article>
-<article class="panel" id="main-extra"><div class="label">05 / Beyond the main project</div><h2>확장 분석</h2><div class="extra"><div><div class="label">Extended Analysis · v14</div><h3>재진열 지연 감가 및 운영 보조 데이터</h3><p>시간·구역별 오집·미집 집중 구간을 탐색하고 재교육·피드백 효과를 추정했습니다. 회수 상품의 재진열 지연 감가도 별도로 비교합니다. 각 가정형 효과는 메인 성과와 합산하지 않습니다.</p></div><a class="btn" href="#extended">확장 분석 보기 →</a></div></article></div></div>
+<article class="panel" id="main-extra"><div class="label">05 / Beyond the main project</div><h2>확장 분석</h2><div class="extra"><div><div class="label">Extended Analysis · v15</div><h3>운영 오류 예방 및 단계별 경제효과</h3><p>시간·구역별 오류 집중 구간의 피드백 효과를 재시뮬레이션하고, 기존 자동화(A→B)와 추가 기능(B→C)의 운영취소 건수 및 재진열 지연 감가 차이를 비교합니다.</p></div><a class="btn" href="#extended">확장 분석 보기 →</a></div></article></div></div>
 </section>
 <section class="view" id="view-extended">
-<div class="crumb"><a class="back" href="#home">홈</a>　/　<a class="back" href="#project">메인 분석</a>　/　확장 분석</div>
-<div class="hero" style="background:linear-gradient(115deg,#1a416c,#2878ae)"><div class="eyebrow">Project 01 · Extended Analysis</div><h1>취소 기록을 활용한<br/>오류 예방 및 재고 가치 분석</h1><p>사후 처리에 활용하던 취소 기록을 운영 개선 데이터로 확장합니다. 오류 집중 구간의 피드백 효과와 회수 상품의 재진열 지연 감가를 별도 가정으로 추정했습니다.</p><div class="pills"><span class="pill">Location &amp; Time</span><span class="pill">Scenario Analysis</span><span class="pill">Inventory Value</span><span class="pill">v14 · 1차 가안</span></div><div class="btnrow"><a class="btn light" href="#extended-result">핵심 결과 바로가기 ↓</a><a class="btn outline" href="#project">← 메인 분석 돌아가기</a></div></div>
+<div class="crumb"><a class="back" href="../index.html#projects">전체 포트폴리오</a>　/　<a class="back" href="#project">메인 분석</a>　/　확장 분석</div>
+<div class="hero" style="background:linear-gradient(115deg,#1a416c,#2878ae)"><div class="eyebrow">Project 01 · Extended Analysis</div><h1>취소 기록을 활용한<br/>오류 예방 및 재고 가치 분석</h1><p>취소 기록으로 재교육·피드백의 오류 예방 효과를 건수로 평가합니다. 경제적 기대효과는 수동(A)과 자동화(B)의 재진열 지연 감가만 비교합니다.</p><div class="pills"><span class="pill">Location &amp; Time</span><span class="pill">Scenario Analysis</span><span class="pill">Inventory Value</span><span class="pill">v15 · 1차 가안</span></div><div class="btnrow"><a class="btn light" href="#extended-result">핵심 결과 바로가기 ↓</a><a class="btn outline" href="#project">← 메인 분석 돌아가기</a></div></div>
 <div class="main-grid"><aside class="sidebar"><h3>On this page</h3><a class="side-link" href="#extended-why">01 분석 확장 배경</a><a class="side-link" href="#extended-method">02 오류 집중 구간 탐색</a><a class="side-link" href="#extended-result">03 피드백 효과 추정</a><a class="side-link" href="#extended-value">04 재진열 지연 감가</a><a class="side-link" href="#extended-close">05 결론 및 한계</a></aside><div>
-<article class="panel" id="extended-why"><div class="label">01 / Why extend?</div><h2>사후 처리에서 사전 예방으로</h2><p class="deck">메인 분석은 이미 발생한 운영 오류를 정상 회수 재고로 해결하는 데 초점을 두었습니다. 그렇다면 취소 기록을 활용해 오류 발생 자체를 줄이고, 재사용에 따른 상품 가치 변화도 확인할 수 있을까요?</p><div class="outcome"><div class="circle">1</div><div><b>운영 보조 데이터 활용</b><div class="smallnote">시간대·구역별 오류 집중 구간을 탐색하고 신속한 교육·피드백의 기대효과를 추정</div></div></div><div class="outcome"><div class="circle">2</div><div><b>회수 재고 가치 분석</b><div class="smallnote">미사용 정상 회수 상품의 재진열 지연으로 늘어나는 유통기한 할인·폐기 감가 비교</div></div></div><div class="insight">두 분석은 메인 시뮬레이션의 결과를 활용한 별도의 가정형 분석이며, 효과를 서로 합산하지 않습니다.</div></article>
-<article class="panel" id="extended-method"><div class="label">02 / Simulation design</div><h2>시간·구역별 오류 집중 구간 탐색</h2><p>자동화 시나리오의 대체·복구 수요 2,141개 중 타토트 오집과 부족집품 1,710개를 집계합니다. 가상 로케이션 5개 구역(A~E)과 17개 시간 구간을 비교합니다.</p><div class="steps"><div class="step"><b>STEP 1</b><span>1시간 단위<br/>구역별 집계</span></div><div class="step"><b>STEP 2</b><span>동시간대 평균·<br/>표준편차 비교</span></div><div class="step"><b>STEP 3</b><span>집중 구간<br/>피드백 제안</span></div><div class="step"><b>STEP 4</b><span>다음 1시간<br/>감소 효과 추정</span></div></div><h3>집중 구간 선정 기준</h3><div class="flow-note">오집·미집 건수가 2건 이상이며, 해당 시간의 구역별 오류 건수 또는 운영 문제 수요 내 오집·미집 비중이 각각의 평균 + 1표준편차 이상인 구간을 선정합니다.</div><div class="cards"><div class="metric"><div class="name">오집·미집 수요</div><strong>1,710개</strong><small>과집 공급 사건 제외</small></div><div class="metric"><div class="name">집중 구간</div><strong>25개</strong><small>시간 × 구역 조합</small></div><div class="metric"><div class="name">다음 시간 대상 오류</div><strong>485개</strong><small>중복 시간·구역 제거 후</small></div></div><p class="subtle">전체 집품량 대비 오류율이 아니라 운영 문제 수요 내 사유 비중입니다. 가상 구역에서 선정한 탐색 결과로 실제 위험 구역을 검증한 것은 아닙니다.</p></article>
-<article class="panel" id="extended-result"><div class="label">03 / Feedback scenario</div><h2>재교육·피드백 기대효과</h2><p>선정 구역의 다음 시간 오집·미집이 10% 감소한다고 가정하고, 해당 대상의 기존 운영취소 확정 비율을 적용합니다. 비교 분모는 동일한 2,141개로 고정합니다.</p><div class="cards"><div class="metric"><div class="name">일일 오류 예방 기대</div><strong>48.5개</strong><small>485개 × 10%</small></div><div class="metric"><div class="name">일일 추가취소 감소 기대</div><strong>18.6개</strong><small>자동화 기준 826개 → 807.4개</small></div><div class="metric"><div class="name">기준 수요 대비 취소율</div><strong>−0.87%p</strong><small>38.58% → 37.71%</small></div></div>
-<h3>교육 효과 가정에 따른 민감도</h3><div class="chart-card"><h3>일일 추가취소 감소 기대 건수</h3><div class="plotrow"><span>10%</span><div class="track"><div class="fill auto" style="width:31%"></div></div><span class="plotval">18.6</span></div><div class="plotrow"><span>20%</span><div class="track"><div class="fill auto" style="width:62%"></div></div><span class="plotval">37.2</span></div><div class="plotrow"><span>30%</span><div class="track"><div class="fill auto" style="width:93%"></div></div><span class="plotval">55.8</span></div><div class="axis"><span>0</span><span>60개</span></div></div>
-<div class="data-scroll"><table><thead><tr><th>오류 감소 가정</th><th class="num">오류 예방</th><th class="num">추가취소 감소</th><th class="num">취소율 감소폭</th></tr></thead><tbody><tr><td>10% (기준)</td><td class="num">48.5개</td><td class="num">18.6개</td><td class="num">0.87%p</td></tr><tr><td>20%</td><td class="num">97.0개</td><td class="num">37.2개</td><td class="num">1.74%p</td></tr><tr><td>30%</td><td class="num">145.5개</td><td class="num">55.8개</td><td class="num">2.61%p</td></tr></tbody></table></div>
-<h3>연간 환산 시나리오 · 10% 가정</h3><div class="split"><div class="subbox"><h3>약 8,469개</h3><p>연간 추가취소 감소 기대량</p><div class="smallnote">연간 오집·미집 예방 기대량 약 22,084개</div></div><div class="subbox"><h3>약 2,541만원</h3><p>연간 비용 감소 잠재액</p><div class="smallnote">취소당 3,000원이라는 비실측 단가 적용</div></div></div><p class="subtle">STEP 16의 물량 성장·변동 가정을 적용한 단순 확대 추정입니다. 교육에 따른 새로운 공급·수요 관계나 재매칭은 재시뮬레이션하지 않았으며, 실제 교육 효과나 기업 순절감액은 아닙니다.</p></article>
-<article class="panel" id="extended-value"><div class="label">04 / Inventory value scenario</div><h2>재진열 지연에 따른 추가 감가</h2><p>검수를 통과한 회수 정상 상품 중 재사용되지 않은 실물이 다시 진열될 때, 유통기한에 따른 할인 구간이 악화될 수 있습니다. 즉시 가용일과 재진열 후 판매 기준일의 할인율 차이를 상품 가격에 적용했습니다.</p><div class="flow-note">추가 감가 = 미사용 회수 상품 가격 × max(재진열 판매 기준일 할인율 − 즉시 가용일 할인율, 0). 이미 재사용한 실물의 재진열 감가는 0원으로 처리합니다.</div><div class="cards"><div class="metric"><div class="name">수동 일일 추가 감가</div><strong>60,200원</strong><small>회수 정상 공급원 기준</small></div><div class="metric"><div class="name">자동화 일일 추가 감가</div><strong>43,890원</strong><small>회수 정상 공급원 기준</small></div><div class="metric"><div class="name">일일 조건부 감가 차이</div><strong>16,310원</strong><small>수동 − 자동화</small></div></div><div class="chart-card" style="margin-top:18px"><h3>연간 재진열 지연 감가 노출 · 재표본화</h3><div class="plotrow"><span>수동</span><div class="track"><div class="fill" style="width:91.5176%"></div></div><span class="plotval">2,746만</span></div><div class="plotrow"><span>자동</span><div class="track"><div class="fill auto" style="width:66.4593%"></div></div><span class="plotval">1,994만</span></div><div class="axis"><span>0</span><span>3,000만원</span></div></div><div class="insight"><b>연간 조건부 감가 차이 7,517,480원 (27.38%)</b><br/>기준일 회수 상품의 수동·자동화 감가를 짝지어 복원추출한 시나리오입니다. 주문량 변화에 따른 FIFO 대기열은 다시 계산하지 않았습니다.</div><p class="subtle">판매 실패율, 정상 재고 대체의 기회비용, 인건비 및 개발·운영 비용은 미반영입니다. 기업 순절감액이나 실제 매출 효과로 해석할 수 없습니다.</p></article>
-<article class="panel" id="extended-close"><div class="label">05 / Takeaways</div><h2>종합 정리 및 한계</h2><p>취소 이력을 저장·집계하면 재사용을 위한 검색뿐 아니라 집중 오류 구간에 대한 현장 피드백에도 활용할 수 있습니다. 회수 상품의 감가 분석은 재고 활용 개선을 별도의 가치 관점에서 검토하는 자료가 됩니다.</p><ul class="limit-list"><li>실제 구역별 집품량·오류 기록을 확보해 집중 구간 탐색 기준의 타당성을 검증할 필요가 있습니다.</li><li>재교육 효과 10~30%와 취소당 3,000원은 가정입니다. 현장 파일럿을 통해 효과를 측정해야 합니다.</li><li>교육 이후 재고 공급·매칭·대기열 변화는 계산하지 않았습니다. 재교육 비용 추정과 감가 차이를 메인 KPI나 서로의 효과에 합산하지 않습니다.</li></ul><div class="insight"><b>운영 제안</b><br/>취소 처리 기록을 시간·구역별로 집계하고 담당자가 피드백 대상과 우선순위를 검토할 수 있도록 지원합니다. 도입 전후의 실측 데이터를 통해 예방 효과와 비용을 별도로 검증합니다.</div><p class="sources">자료 기준: v14 Notebook STEP 12-1~3, STEP 14~16 저장 실행 결과 및 해석 범위. 가정형 시뮬레이션 · 1차 가안.</p><div class="btnrow"><a class="btn" href="#project">← 메인 프로젝트로 돌아가기</a><a class="btn" href="#home" style="background:#fff;color:#265bca">포트폴리오 홈</a></div></article>
-</div></div></section><section class="view" id="view-olist-main"><div class="crumb"><a class="back" href="#home">홈</a>　/　Olist 프로젝트</div><div class="hero"><div class="eyebrow">Project 02 · Main Analysis · SAMPLE</div><h1>Olist 배송 지연과
-리뷰 평점의 관계</h1><p>브라질 이커머스 Olist 데이터로 배송 지연과 고객 평가의 관계를 탐색하는 프로젝트 예시 페이지입니다.</p><div class="pills"><span class="pill">배송 리드타임</span><span class="pill">리뷰 평점</span><span class="pill">고객 경험</span></div><div class="btnrow"><a class="btn light" href="#olist-results">핵심 결과 바로가기 ↓</a><a class="btn outline" href="#olist-extended">확장 분석 페이지 →</a></div></div><div class="main-grid"><aside class="sidebar"><h3>On this page</h3><a class="side-link" href="#olist-overview">01 프로젝트 개요</a><a class="side-link" href="#olist-process">02 분석 흐름</a><a class="side-link" href="#olist-results">03 핵심 지표</a><a class="side-link" href="#olist-conclusion">04 결론</a><a class="side-link" href="#olist-extra">05 확장 분석 안내</a></aside><div><article class="panel" id="olist-overview"><div class="label">01 / Overview</div><h2>프로젝트 개요</h2><p>고객별 예상 배송일과 실제 배송일을 비교하고, 지연 여부에 따라 리뷰 평점이 어떻게 달라지는지 분석합니다.</p><div class="outcome"><div class="circle">?</div><div><b>문제 정의</b><div class="smallnote">배송 지연이 발생한 주문은 리뷰 평점이 더 낮을까?</div></div></div><div class="outcome"><div class="circle">→</div><div><b>접근 방법</b><div class="smallnote">배송 지연 여부 및 기간을 산출하고 평점 분포를 비교</div></div></div></article><article class="panel" id="olist-process"><div class="label">02 / Approach</div><h2>분석 진행 흐름</h2><p>세부 코드보다 의사결정의 순서를 먼저 보여줍니다.</p><div class="steps"><div class="step"><b>STEP 1</b><span>문제 정의</span></div><div class="step"><b>STEP 2</b><span>데이터 설계</span></div><div class="step"><b>STEP 3</b><span>시뮬레이션</span></div><div class="step"><b>STEP 4</b><span>효과 검증</span></div></div></article><article class="panel" id="olist-results"><div class="label">03 / Key results</div><h2>핵심 분석 결과</h2><p>지연 배송 비율, 평균 리뷰 평점 및 두 집단의 차이를 시각화할 예정입니다.</p><div class="cards"><div class="metric"><div class="name">배송 지연율</div><strong>XX%</strong><small>예시 수치 · 실제 결과 아님</small></div><div class="metric"><div class="name">정상 배송 평균 평점</div><strong>X.X점</strong><small>예시 수치 · 실제 결과 아님</small></div><div class="metric"><div class="name">지연 배송 평균 평점</div><strong>X.X점</strong><small>추가할 KPI 영역</small></div></div><div class="two" style="margin-top:20px"><div><div class="chartbox"><span class="placeholder">예시 그래프 A</span><div class="bar" style="height:55%"><span>기존</span></div><div class="bar blue" style="height:75%"><span>개선</span></div></div></div><div><div class="chartbox"><span class="placeholder">예시 그래프 B</span><div class="bar" style="height:76%"><span>기존</span></div><div class="bar blue" style="height:43%"><span>개선</span></div></div></div></div><div class="insight"><b>분석 해석 한 줄 요약</b><br/>차트가 무엇을 의미하는지 문장으로 간단히 정리하는 영역입니다.</div></article><article class="panel" id="olist-conclusion"><div class="label">04 / Conclusion</div><h2>메인 분석의 결론</h2><p>배송 지연과 리뷰 평점의 관련성을 요약하고, 관찰 데이터만으로 인과관계를 단정할 수 없다는 한계를 정리합니다.</p><a class="muted-link" href="#olist-extra">아래 확장 분석 안내 보기 ↓</a></article><article class="panel" id="olist-extra"><div class="label">05 / Beyond the main project</div><h2>여기서 분석이 한 단계 더 확장된다면?</h2><div class="extra"><div><div class="label">Extended Analysis · 별도 페이지</div><h3>지연 기간 및 지역별 차이 분석</h3><p>배송 지연과 평점의 관계가 지역이나 지연 기간별로 어떻게 다른지 추가 탐색하는 확장 분석 예시입니다.</p></div><a class="btn" href="#olist-extended">확장 분석 보기 →</a></div></article></div></div></section><section class="view" id="view-olist-extended"><div class="crumb">홈 / Olist 프로젝트 / 확장 분석</div><div class="hero" style="background:linear-gradient(115deg,#1a416c,#2878ae)"><div class="eyebrow">Project 02 · Extended Analysis · SAMPLE</div><h1>배송 지연 기간과 지역에 따른
-리뷰 평점 차이 탐색</h1><p>배송 지연 여부의 단순 비교를 넘어 지연 일수 및 지역에 따른 차이를 확인하는 후속 분석 예시입니다.</p><div class="btnrow"><a class="btn light" href="#olist-main">← 메인 분석 돌아가기</a></div></div><div class="main-grid"><aside class="sidebar"><h3>On this page</h3><a class="side-link" href="#olist-why">01 분석 확장 배경</a><a class="side-link" href="#olist-method">02 추가 시뮬레이션</a><a class="side-link" href="#olist-result">03 추가 효과 검증</a><a class="side-link" href="#olist-close">04 종합 정리</a></aside><div><article class="panel" id="olist-why"><div class="label">01 / Why extend?</div><h2>추가 분석을 진행한 이유</h2><p>메인 분석에서 확인한 문제를 바탕으로 새로운 분석 질문이 어떻게 도출됐는지 설명합니다.</p><div class="outcome"><div class="circle">1</div><div><b>메인 분석</b><div class="smallnote">배송 지연 유무에 따른 리뷰 평점 비교</div></div></div><div class="outcome"><div class="circle">2</div><div><b>확장 분석</b><div class="smallnote">지연 일수·고객 지역별 차이 확인</div></div></div></article><article class="panel" id="olist-method"><div class="label">02 / Simulation design</div><h2>추가 시뮬레이션 설계</h2><div class="split"><div class="subbox"><h3>추가 변수</h3><p>예정 배송일·실제 배송일·고객 지역 정보를 연결하는 분석 설계 예시</p><span class="dummy">도식 · 테이블 예시 영역</span></div><div class="subbox"><h3>검증 질문</h3><p>지연 기간이 길수록 평점이 낮아지는 경향이 나타날까?</p><span class="dummy">분석 설계 예시 영역</span></div></div></article><article class="panel" id="olist-result"><div class="label">03 / Extended results</div><h2>추가 분석 결과 영역</h2><p>메인 분석과 별개로, 확장 시뮬레이션에서 검증한 지표만 담습니다.</p><div class="cards"><div class="metric"><div class="name">지연 일수 구간</div><strong>N개 구간</strong><small>예시 수치 · 실제 결과 아님</small></div><div class="metric"><div class="name">지역 그룹</div><strong>N개 지역</strong><small>조건 비교</small></div><div class="metric"><div class="name">평점 변화</div><strong>XX점</strong><small>추가 데이터 활용</small></div></div><div class="chartbox" style="margin-top:19px;height:210px"><span class="placeholder">확장 분석 전용 시각화 · 예시</span><div class="bar" style="height:74%"><span>기준</span></div><div class="bar blue" style="height:44%"><span>확장</span></div></div></article><article class="panel" id="olist-close"><div class="label">04 / Takeaways</div><h2>종합 정리 및 한계</h2><p>지연 기간 및 지역별 관찰 결과를 종합하고 표본 수와 교란요인의 한계를 함께 제시할 예정입니다.</p><div class="insight">Olist 페이지는 탐색 구조와 화면 기능을 확인하기 위한 샘플이며, 표시된 값과 그래프는 분석 결과가 아닙니다.</div><div class="btnrow"><a class="btn" href="#olist-main">← 메인 프로젝트로 돌아가기</a><a class="btn" href="#home" style="background:#fff;color:#265bca">포트폴리오 홈</a></div></article></div></div></section><div class="footer">SHANE / DATA · 포트폴리오 1차 가안 · 물류 분석 v14 (가정 기반 시뮬레이션)</div></main>
+<article class="panel" id="extended-why"><div class="label">01 / Why extend?</div><h2>사후 처리에서 사전 예방으로</h2><p class="deck">메인 분석은 이미 발생한 운영 오류를 정상 회수 재고로 해결하는 데 초점을 두었습니다. 확장 분석에서는 취소 기록을 활용해 오류 발생 자체를 줄이는 <b>재교육·피드백 효과(C)</b>를 운영취소 건수로 검증하고, 별도로 <b>수동(A)·자동화(B)의 재진열 지연 감가</b>를 비교합니다.</p><div class="outcome"><div class="circle">1</div><div><b>운영 보조 데이터 활용</b><div class="smallnote">시간대·구역별 오류 집중 구간을 탐색하고 신속한 교육·피드백의 기대효과를 추정</div></div></div><div class="outcome"><div class="circle">2</div><div><b>회수 재고 가치 분석</b><div class="smallnote">미사용 정상 회수 상품의 재진열 지연으로 늘어나는 유통기한 할인·폐기 감가 비교</div></div></div><div class="insight">시나리오 C는 <b>오집·미집 예방 건수와 추가 운영취소 감소 건수</b>만 성과로 제시합니다. 경제적 기대효과는 비실측 할인 가정의 불확실성을 고려하여 <b>A→B 자동화 비교에 한정</b>합니다.</div></article>
+<article class="panel" id="extended-method"><div class="label">02 / Simulation design</div><h2>시간·구역별 오류 집중 구간 탐색</h2><p>자동화 시나리오의 대체·복구 수요 2,141개 중 타토트 오집과 부족집품 1,710개를 집계합니다. 가상 로케이션 5개 구역(A~E)과 17개 시간 구간을 비교합니다.</p><div class="steps"><div class="step"><b>STEP 1</b><span>1시간 단위<br/>구역별 집계</span></div><div class="step"><b>STEP 2</b><span>동시간대 평균·<br/>표준편차 비교</span></div><div class="step"><b>STEP 3</b><span>집중 구간<br/>피드백 제안</span></div><div class="step"><b>STEP 4</b><span>오류 예방 후 재매칭</span></div></div><h3>집중 구간 선정 기준</h3><div class="flow-note">오집·미집 건수가 2건 이상이며, 해당 시간의 구역별 오류 건수 또는 운영 문제 수요 내 오집·미집 비중이 각각의 평균 + 1표준편차 이상인 구간을 선정합니다.</div><div class="cards"><div class="metric"><div class="name">오집·미집 수요</div><strong>1,710개</strong><small>과집 공급 사건 제외</small></div><div class="metric"><div class="name">집중 구간</div><strong>25개</strong><small>시간 × 구역 조합</small></div><div class="metric"><div class="name">다음 시간 대상 오류</div><strong>485개</strong><small>중복 시간·구역 제거 후</small></div></div><p class="subtle">전체 집품량 대비 실측 오류율이 아닌 운영 문제 수요 내 사유 비중입니다. 가상 구역과 오류 인지시각을 기준으로 B의 스케줄을 고정하며, 실제 집품시각 및 적응형 피드백은 검증하지 않았습니다. 과집은 교육 대상에서 제외합니다.</p></article>
+<article class="panel" id="extended-result"><div class="label">03 / Feedback scenario</div><h2>재교육·피드백 추가 효과</h2><p>선정 구역의 다음 시간 대상 오류 485개 중 10%를 예방한다고 가정합니다. 결과를 보지 않고 고정 해시 순위로 49개(반올림)를 선택했습니다. 오집 32개의 부족 수요와 연결 공급을 함께 제거하고, 미집 17개의 부족 수요를 제거한 뒤 자동화 FIFO 및 동일 SKU 매칭을 다시 수행했습니다.</p><div class="cards"><div class="metric"><div class="name">일일 오류 예방</div><strong>49개</strong><small>오집 32 · 미집 17</small></div><div class="metric"><div class="name">일일 추가 운영취소 감소</div><strong>15개</strong><small>B 826 → C 811</small></div><div class="metric"><div class="name">일일 누적 운영취소 감소</div><strong>166개</strong><small>A 977 → C 811</small></div></div><h3>단계별 운영 개선 건수 · 기준일</h3><div class="data-scroll"><table><thead><tr><th>지표</th><th>A 수동</th><th>B 자동화</th><th>C 자동화+피드백</th></tr></thead><tbody><tr><td class="">대체·복구 수요</td><td class="num">2,141</td><td class="num">2,141</td><td class="num">2,092</td></tr><tr><td class="">오집·미집 발생</td><td class="num">1,710</td><td class="num">1,710</td><td class="num">1,661</td></tr><tr><td class="">정상 재고 대체</td><td class="num">1,026</td><td class="num">1,160</td><td class="num">1,126</td></tr><tr><td class="">원토트 복구</td><td class="num">138</td><td class="num">155</td><td class="num">155</td></tr><tr><td class="">운영취소 확정</td><td class="num">977</td><td class="num">826</td><td class="num">811</td></tr><tr><td class="">직전 대비 취소 감소</td><td class="num">–</td><td class="num">151</td><td class="num">15</td></tr><tr><td class="">수동 대비 누적 감소</td><td class="num">–</td><td class="num">151</td><td class="num">166</td></tr></tbody></table></div><div class="chart-card" style="margin-top:18px"><h3>일일 운영취소 확정 건수</h3><div class="plotrow"><span>A 수동</span><div class="track"><div class="fill" style="width:97.700%"></div></div><span class="plotval">977개</span></div><div class="plotrow"><span>B 자동화</span><div class="track"><div class="fill auto" style="width:82.600%"></div></div><span class="plotval">826개</span></div><div class="plotrow"><span>C 피드백</span><div class="track"><div class="fill auto" style="width:81.100%"></div></div><span class="plotval">811개</span></div><div class="axis"><span>0</span><span>1,000개</span></div></div><div class="insight"><b>추가 감소 15개 = 직접 예방 16개 + 잔존 수요의 신규 해결 1개 − 신규 취소 2개</b><br/>49개 예방이 모두 확정취소 감소로 이어지지는 않습니다. 오집 공급도 줄어 일부 잔존 수요의 재고 매칭이 달라집니다.</div><h3>교육 효과 가정별 민감도</h3><div class="data-scroll"><table><thead><tr><th>효과 가정</th><th>예방 오류</th><th>C 확정취소</th><th>B→C 감소</th></tr></thead><tbody><tr><td class="">10%</td><td class="num">49개</td><td class="num">811개</td><td class="num">15개</td></tr><tr><td class="">20%</td><td class="num">97개</td><td class="num">793개</td><td class="num">33개</td></tr><tr><td class="">30%</td><td class="num">146개</td><td class="num">776개</td><td class="num">50개</td></tr></tbody></table></div><h3>연간 건수 참고 시나리오 · 10% 가정</h3><div class="data-scroll"><table><thead><tr><th>구분</th><th>연간 운영취소 감소 기대</th></tr></thead><tbody><tr><td class="">기존 자동화 A→B</td><td class="num">68,569개</td></tr><tr><td class="">추가 피드백 B→C</td><td class="num">6,811개</td></tr><tr><td class="">누적 A→C</td><td class="num">75,380개</td></tr></tbody></table></div><p class="subtle">동일 연간 물량 가정의 기준 운영 오류 사건 수(1,023,536개)를 기준일 2,254개 대비 확대했습니다. 일별 재매칭이나 실제 연간 예측은 아닙니다.</p></article>
+<article class="panel" id="extended-value"><div class="label">04 / Inventory value scenario</div><h2>A→B 자동화의 재진열 지연 감가 비교</h2><p>경제효과는 <b>수동(A)과 자동화(B)</b> 사이에서 미사용 정상 회수 상품의 재진열 지연으로 발생하는 추가 감가만 비교합니다. 상품별 가상 판매가격·유통기한·할인 기준을 동일하게 적용하며, <b>C(재교육·피드백)의 경제효과는 산출 결과를 발표 지표에 포함하지 않고 운영취소 건수만 제시</b>합니다.</p><div class="flow-note">상품별 추가 감가 = 미사용 정상 회수 상품의 가상 판매가 × max(재진열 판매 기준일 할인율 − 즉시 가용일 할인율, 0). 재사용된 실물은 추가 재진열 감가 0원으로 처리하며, A/B 시나리오별 합계를 비교합니다.</div>
+<div class="value-method-head"><h3>감가 산출 근거 · 일일 시뮬레이션</h3><span class="tag">가상 가격·할인 정책</span></div>
+<div class="value-method-grid">
+<div class="value-method-card">
+<span class="value-kicker">01 · 계산 대상과 산식</span><h4>회수되었지만 다시 사용되지 않은 실물만 집계</h4>
+<p>취소존에서 회수되어 검수를 통과한 <b>정상 상품의 실물 공급원</b>을 기준으로 계산합니다. 오집·토트분실·집품 후 고객취소 공급원이 대상이며, 미집·파손처럼 회수 정상 실물이 없는 사건은 제외합니다.</p>
+<div class="value-equation">상품별 추가 감가 = 정상 판매가 × max(재진열 판매 기준일 할인율 − 즉시 가용일 할인율, 0)</div>
+<p>실제 매칭에서 <b>재사용된 실물</b> 또는 사전 예방으로 <b>회수 자체가 발생하지 않은 실물</b>은 추가 재진열 감가를 0원으로 처리합니다. 상품별 가격은 동일 <code>product_id</code>에 대해 고정합니다.</p>
+</div>
+<div class="value-method-card">
+<span class="value-kicker">02 · 재진열 시점</span><h4>대부분 익일 재진열, 할인 구간이 바뀌면 감가 발생</h4>
+<ul>
+<li>기본 재진열 가정: <b>익일 12~17시</b></li>
+<li>17시 이전 발생 건의 <b>5%</b>는 당일 21~24시 재진열 허용. 이 경우 실제 판매 기준일은 익일로 처리</li>
+<li>실물 도착·처리가 늦으면 재진열일은 추가 이월될 수 있음</li>
+<li>유통기한이 하루 줄어도 <b>할인 구간이 동일하면 0원</b>, 유통기한 경과 시 100% 감가 적용</li>
+</ul>
+</div>
+</div>
+<div aria-label="개별 상품 감가 계산 예시" class="value-example">
+<div class="example-copy"><strong>계산 예시 · 채소 1개 (가상 판매가 3,000원)</strong><br/>즉시 가용일 잔여 5일 → 재진열 판매 기준일 잔여 4일<br/>할인율 0% → 10% : <b>3,000원 × (10% − 0%)</b><br/><span class="smallnote">반대로 잔여 4일 → 3일은 모두 할인율 10%라 추가 감가 0원입니다.</span></div>
+<div class="example-number">300원<small>해당 상품의 추가 감가</small></div>
+</div>
+<details class="value-assumptions"><summary>상품군별 가상 가격·유통기한 할인 구간 확인</summary>
+<p>가격 범위와 할인 임계값은 실측 판매가·할인 정책이 아닌 v15 Notebook의 시뮬레이션 입력 가정입니다. 잔여 일수는 재진열 판매 기준일 기준이며 유통기한 경과 시 전액(100%) 감가로 처리합니다.</p>
+<div class="data-scroll"><table><thead><tr><th>상품군</th><th>판매가 가정</th><th>할인 0%</th><th>할인 10%</th><th>할인 20%</th><th>할인 30%</th></tr></thead><tbody>
+<tr><td>채소</td><td>1,500~8,000원</td><td>5일↑</td><td>3~4일</td><td>1~2일</td><td>0일</td></tr>
+<tr><td>과일</td><td>2,000~15,000원</td><td>7일↑</td><td>4~6일</td><td>2~3일</td><td>0~1일</td></tr>
+<tr><td>가공식품</td><td>1,000~20,000원</td><td>30일↑</td><td>15~29일</td><td>7~14일</td><td>0~6일</td></tr>
+<tr><td>우유</td><td>2,000~6,000원</td><td>7일↑</td><td>4~6일</td><td>2~3일</td><td>0~1일</td></tr>
+<tr><td>축산</td><td>5,000~30,000원</td><td>5일↑</td><td>3~4일</td><td>1~2일</td><td>0일</td></tr>
+</tbody></table></div>
+</details>
+<div class="cards"><div class="metric"><div class="name">A 수동 · 일일 추가 감가</div><strong>60,200원</strong><small>기준 시나리오</small></div><div class="metric"><div class="name">B 자동화 · 일일 추가 감가</div><strong>43,890원</strong><small>개선 시나리오</small></div><div class="metric"><div class="name">A→B · 일일 감가 개선액</div><strong>16,310원</strong><small>기준일 시뮬레이션 · 비실측</small></div></div><div class="data-scroll"><table><thead><tr><th>감가 지표</th><th class="num">A 수동</th><th class="num">B 자동화</th><th class="num">A→B 개선액</th></tr></thead><tbody><tr><td>일일 추가 감가</td><td class="num">60,200원</td><td class="num">43,890원</td><td class="num"><b>16,310원 감소</b></td></tr><tr><td>연간 추가 감가 · 재표본화</td><td class="num">약 2,746만원</td><td class="num">약 1,994만원</td><td class="num"><b>7,517,480원 감소</b></td></tr></tbody></table></div>
+<section aria-labelledby="value-category-title" class="value-category-section">
+<div class="value-method-head"><h3 id="value-category-title">상품군별 비중과 감가 기여도</h3><span class="tag">v15 · 기준일 단일 표본</span></div>
+<p class="value-category-desc">전체 주문 유닛의 <b>상품군 구성비</b>와, 회수·검수를 통과한 상품에서 발생한 <b>추가 감가액 구성비</b>를 구분해 비교했습니다. 금액은 상품군별 평균이 아니라 <b>개별 상품의 추가 감가액을 합산한 값</b>입니다.</p>
+<div class="value-category-visuals">
+<div class="value-category-card">
+<strong>① 전체 가상 주문 150,000개 · 실제 상품군 구성</strong>
+<p>입력 비중 가정: 채소 20% · 과일 20% · 가공식품 30% · 우유 15% · 축산 15%</p>
+<div aria-label="실제 전체 주문 구성: 채소 20.4%, 과일 16.9%, 가공식품 30.7%, 우유 17.0%, 축산 15.1%" class="value-category-stack" role="img"><div class="value-category-segment" style="width:20.3980%;background:#193f73" title="채소 · 20.4%"></div><div class="value-category-segment" style="width:16.8620%;background:#2963ba" title="과일 · 16.9%"></div><div class="value-category-segment" style="width:30.6840%;background:#467fcb" title="가공식품 · 30.7%"></div><div class="value-category-segment" style="width:16.9927%;background:#7b9de1" title="우유 · 17.0%"></div><div class="value-category-segment" style="width:15.0633%;background:#a8bce5" title="축산 · 15.1%"></div></div>
+<div class="value-category-legend"><span><i style="background:#193f73"></i>채소 <b>20.4%</b></span><span><i style="background:#2963ba"></i>과일 <b>16.9%</b></span><span><i style="background:#467fcb"></i>가공식품 <b>30.7%</b></span><span><i style="background:#7b9de1"></i>우유 <b>17.0%</b></span><span><i style="background:#a8bce5"></i>축산 <b>15.1%</b></span></div>
+</div>
+<div class="value-category-card">
+<strong>② A→B 일일 추가 감가 감소액 16,310원 · 상품군별 기여</strong>
+<p>수동 감가 − 자동화 감가. 괄호는 전체 개선액에서 차지하는 비율.</p>
+<div class="category-contrib-bars"><div class="category-contrib-row"><span class="category-label">채소</span><div class="category-contrib-track"><div class="category-contrib-fill" style="width:21.39%"></div></div><span class="category-contrib-amount">1,970원 <small>(12.1%)</small></span></div><div class="category-contrib-row"><span class="category-label">과일</span><div class="category-contrib-track"><div class="category-contrib-fill" style="width:46.47%"></div></div><span class="category-contrib-amount">4,280원 <small>(26.2%)</small></span></div><div class="category-contrib-row"><span class="category-label">가공식품</span><div class="category-contrib-track"><div class="category-contrib-fill" style="width:0.00%"></div></div><span class="category-contrib-amount">0원 <small>(0.0%)</small></span></div><div class="category-contrib-row"><span class="category-label">우유</span><div class="category-contrib-track"><div class="category-contrib-fill" style="width:9.23%"></div></div><span class="category-contrib-amount">850원 <small>(5.2%)</small></span></div><div class="category-contrib-row"><span class="category-label">축산</span><div class="category-contrib-track"><div class="category-contrib-fill" style="width:100.00%"></div></div><span class="category-contrib-amount">9,210원 <small>(56.5%)</small></span></div></div>
+</div>
+</div>
+<div aria-label="상품군별 일일 감가 비교표" class="data-scroll value-category-scroll" role="region" tabindex="0"><table class="value-category-table"><thead><tr><th scope="col">상품군 <small class="category-headpct">주문 비중</small></th><th class="num" scope="col">B 정상 회수</th><th class="num" scope="col">A 감가</th><th class="num" scope="col">B 감가</th><th class="num" scope="col">A→B 개선</th><th class="num" scope="col">개선 기여율</th></tr></thead><tbody><tr><th scope="row">채소 <small class="category-cellpct">20.4%</small></th><td class="num">333개 <span class="category-cellshare">(20.1%)</span></td><td class="num">9,430원</td><td class="num">7,460원</td><td class="num"><b>1,970원</b></td><td class="num">12.1%</td></tr><tr><th scope="row">과일 <small class="category-cellpct">16.9%</small></th><td class="num">267개 <span class="category-cellshare">(16.1%)</span></td><td class="num">9,580원</td><td class="num">5,300원</td><td class="num"><b>4,280원</b></td><td class="num">26.2%</td></tr><tr><th scope="row">가공식품 <small class="category-cellpct">30.7%</small></th><td class="num">518개 <span class="category-cellshare">(31.2%)</span></td><td class="num">640원</td><td class="num">640원</td><td class="num"><b>0원</b></td><td class="num">0.0%</td></tr><tr><th scope="row">우유 <small class="category-cellpct">17.0%</small></th><td class="num">283개 <span class="category-cellshare">(17.0%)</span></td><td class="num">4,590원</td><td class="num">3,740원</td><td class="num"><b>850원</b></td><td class="num">5.2%</td></tr><tr><th scope="row">축산 <small class="category-cellpct">15.1%</small></th><td class="num">259개 <span class="category-cellshare">(15.6%)</span></td><td class="num">35,960원</td><td class="num">26,750원</td><td class="num"><b>9,210원</b></td><td class="num">56.5%</td></tr><tr class="total"><th scope="row">합계 <small class="category-cellpct">100%</small></th><td class="num">1,660개 (100%)</td><td class="num">60,200원</td><td class="num">43,890원</td><td class="num">16,310원</td><td class="num">100%</td></tr></tbody></table></div>
+<p class="value-category-footnote"><b>집계 기준:</b> 전체 주문 비중은 상품 ID별 상품군을 고정한 뒤 생성된 150,000개 유닛의 <b>실제 실현 비중</b>입니다. 최초 입력 비중과 일부 차이가 있습니다. B 정상 회수 실물 1,660개는 검수를 통과하고 원주문 배정이 해제된 회수 공급원이며, <b>재사용된 상품도 포함</b>합니다(재사용 실물의 추가 재진열 감가는 0원). A의 정상 회수 실물은 1,677개입니다. <b>C의 경제효과는 이 표에 포함하지 않았습니다.</b></p>
+<div class="insight"><b>해석</b><br/>축산은 전체 주문의 <b>15.1%</b>지만 A→B 감가 개선액의 <b>56.5%(9,210원)</b>을 차지합니다. 가공식품은 주문 비중이 <b>30.7%</b>로 가장 높지만, 이 기준일의 A→B 감가 개선액은 0원입니다. 상품군별 가상 가격·유통기한 할인 구간·재사용 여부를 함께 반영한 단일 표본 결과이며, 실제 상품군 손실률을 의미하지 않습니다.</div>
+</section>
+<div class="value-annual-box">
+<h3>연간 751만 원은 어떻게 추정했을까?</h3>
+<p class="value-annual-note">연간 금액은 하루 감가 개선액에 단순히 365를 곱한 값이 아닙니다. <b>일일 기준 표본의 상품별 감가 결과를, 주문량이 변하는 365일에 반복 표본추출하여 월별 합산</b>한 조건부 시나리오입니다.</p>
+<div class="value-annual-steps">
+<div class="value-annual-step"><b>① 연간 물량 가정</b>일 주문량 150,000건에서 시작해 월별 일평균 주문량을 약 6,667건씩 증가시키며, 월별·일별 주문량에 각각 ±5% 변동을 부여합니다.</div>
+<div class="value-annual-step"><b>② 회수 정상 공급원 표본화</b>그날의 운영 문제 후보 건수(주문량의 1.5% 가정)에 기준일의 공급원/운영 문제 후보 비율을 적용합니다. 같은 상품 공급원에 연결된 <b>A/B 감가 결과를 짝지어 복원추출</b>합니다.</div>
+<div class="value-annual-step"><b>③ 월별 합산 · A/B 비교</b>매일 재표본화한 상품 감가를 월별로 더한 뒤 12개월을 합산합니다. 연간 A−B 차이가 <b>자동화에 따른 감가 개선 추정액</b>입니다. C의 금액은 이 경제효과 비교에 포함하지 않습니다.</div>
+</div>
+<div class="value-compare"><b>비교 예시</b> · 기준일 A→B 개선액 <b>16,310원 × 365일 = 5,953,150원</b> (단순 고정 물량 환산)<br/>v15 주문량 증가·재표본화 시나리오 A→B는 <b>7,517,480원</b>으로 추정됩니다.</div>
+<p class="value-annual-note" style="margin-bottom:0"><b>해석 주의:</b> 같은 기준일의 회수 상품을 재표본화한 외삽으로, 물량 증가에 따른 FIFO 병목·SKU 매칭·오류 발생을 매일 다시 계산한 결과가 아닙니다. 가격, 할인 정책, 주문 성장률도 비실측 가정이므로 <b>실제 연간 절감액이나 기업 순이익으로 해석할 수 없습니다.</b></p>
+</div>
+<div class="chart-card" style="margin-top:18px"><h3>연간 재진열 지연 추가 감가 · A/B 비교 (만원)</h3><div class="plotrow"><span>A 수동</span><div class="track"><div class="fill" style="width:91.533%"></div></div><span class="plotval">약 2,746만</span></div><div class="plotrow"><span>B 자동화</span><div class="track"><div class="fill auto" style="width:66.467%"></div></div><span class="plotval">약 1,994만</span></div><div class="axis"><span>0</span><span>3,000만</span></div><p class="subtle">A→B 연간 추가 감가 감소 추정액: <b>7,517,480원</b> (주문량 증가·재표본화 가정). 재교육·피드백(C)은 운영취소 감소 건수만 보고합니다.</p></div><div class="insight"><b>성과 범위를 분리했습니다.</b><br/>경제효과는 A→B의 미사용 재고 감가 노출 감소에 한정합니다. 재교육·피드백(C)은 <b>오류 발생 49건 예방 및 운영취소 15건 추가 감소</b>를 운영 성과로만 제시합니다. 취소 예방 건수에 임의의 원화 단가를 곱하거나 A→B 감가 개선액에 합산하지 않습니다.</div><p class="subtle">가격과 유통기한 할인 정책은 비실측 가정입니다. 연간 금액은 동일 상품 구성 복원추출(기존 A/B 난수·결과 유지)이며 일별 FIFO 재계산은 아닙니다. 재집 비용, 판매 실패, 기존 정상재고 기회비용, 인건비 및 도입비용은 미반영으로 기업 순절감액이 아닙니다.</p></article>
+<article class="panel" id="extended-close"><div class="label">05 / Takeaways</div><h2>종합 정리 및 한계</h2><p>자동화(B)는 발생한 오류의 재고 대체를 지원하고, 재교육·피드백(C)은 오류 발생 자체를 예방하는 별도 단계입니다. <b>A→B 자동화 효과는 운영취소 건수와 재진열 감가</b>를 함께 제시하고, <b>B→C 추가 효과는 오류 예방 및 운영취소 감소 건수</b>만으로 평가합니다.</p><ul class="limit-list"><li>가상 구역·오류 인지시간의 고정 스케줄과 교육 효과 10~30%는 비실측 가정입니다. 실제 집품 및 교육 시점 검증이 필요합니다.</li><li>단일 기준일과 고정 해시 순위의 결과이며 여러 시드에서의 안정성은 미검증입니다.</li><li>회수 정상 실물에 한정한 조건부 가치 비교입니다. 재집 절감, 교육·운영비 및 ROI는 산출하지 않습니다.</li></ul><div class="insight"><b>운영 제안</b><br/>취소 기록 집계로 현장 피드백 대상 선정에 활용하되, 운영취소 감소와 감가를 개별 지표로 추적하는 파일럿을 제안합니다.</div><p class="sources">자료 기준: v15 Notebook STEP 12, STEP 14~16 실행 결과. A/B 메인 결과는 v14와 동일.</p><div class="btnrow"><a class="btn" href="#project">← 메인 프로젝트로 돌아가기</a><a class="btn" href="../index.html#projects" style="background:#fff;color:#265bca">포트폴리오 홈</a></div></article>
+</div></div></section><div class="footer">SHANE / DATA · 포트폴리오 1차 가안 · 물류 분석 v15 (가정 기반 시뮬레이션)</div></main>
 <script>
-const pages = ['home','project','extended','olist-main','olist-extended'];
-const trigger = document.getElementById('project-trigger');
-const menu = document.getElementById('project-menu');
+// 프로젝트 상세 페이지: 메인 홈은 별도 포트폴리오에서 제공. 분석 내용은 유지.
+const pages = ['project', 'extended'];
 const nav = document.getElementById('analysis-nav');
-function closeMenu(){menu.hidden=true;trigger.setAttribute('aria-expanded','false')}
-trigger.addEventListener('click',(e)=>{e.stopPropagation();const opened=menu.hidden;menu.hidden=!opened;trigger.setAttribute('aria-expanded',String(opened))});
-document.addEventListener('click',(e)=>{if(!e.target.closest('.project-switch'))closeMenu()});
-document.addEventListener('keydown',(e)=>{if(e.key==='Escape')closeMenu()});
-function route(){
-  const hash=decodeURIComponent(location.hash.slice(1));
-  let page=pages.includes(hash)?hash:'home';
-  if(hash.startsWith('main-'))page='project';
-  else if(hash.startsWith('extended-'))page='extended';
-  else if(hash.startsWith('olist-')&&!pages.includes(hash))page=['olist-why','olist-method','olist-result','olist-close'].includes(hash)?'olist-extended':'olist-main';
-  const isOlist=page.startsWith('olist-');
-  const home=page==='home';
-  nav.hidden=home;
-  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id==='view-'+page));
-  trigger.textContent=(isOlist?'Olist 배송 지연·리뷰 분석':'물류 취소 상품 재사용')+' ▾';
-  document.querySelectorAll('.project-menu a').forEach(a=>a.classList.toggle('selected',isOlist?a.getAttribute('href')==='#olist-main':a.getAttribute('href')==='#project'));
-  const mainLink=nav.querySelector('[data-nav="main"]');
-  const extLink=nav.querySelector('[data-nav="extended"]');
-  mainLink.href=isOlist?'#olist-main':'#project';
-  extLink.href=isOlist?'#olist-extended':'#extended';
-  mainLink.classList.toggle('active',page==='project'||page==='olist-main');
-  extLink.classList.toggle('active',page==='extended'||page==='olist-extended');
-  closeMenu();
-  requestAnimationFrame(()=>{if(hash && !pages.includes(hash) && document.getElementById(hash)){document.getElementById(hash).scrollIntoView({behavior:'instant'})}else{window.scrollTo({top:0,behavior:'instant'})}})
+const projectTrigger = document.getElementById('project-trigger');
+const projectMenu = document.getElementById('project-menu');
+function closeProjectMenu() {
+  projectMenu.hidden = true;
+  projectTrigger.setAttribute('aria-expanded', 'false');
 }
-addEventListener('hashchange',route);route();
+projectTrigger.addEventListener('click', (event) => {
+  event.stopPropagation();
+  const opening = projectMenu.hidden;
+  projectMenu.hidden = !opening;
+  projectTrigger.setAttribute('aria-expanded', String(opening));
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('.project-switch')) closeProjectMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') { closeProjectMenu(); projectTrigger.focus(); }
+});
+projectMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeProjectMenu));
+function route() {
+  const hash = decodeURIComponent(location.hash.slice(1));
+  const page = hash === 'extended' || hash.startsWith('extended-') ? 'extended' : 'project';
+  document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el.id === 'view-' + page));
+  nav.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === (page === 'project' ? 'main' : 'extended')));
+  closeProjectMenu();
+  requestAnimationFrame(() => {
+    if (hash && !pages.includes(hash) && document.getElementById(hash)) {
+      document.getElementById(hash).scrollIntoView({behavior:'instant'});
+    } else {
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+  });
+}
+addEventListener('hashchange', route);
+route();
 </script></body></html>
